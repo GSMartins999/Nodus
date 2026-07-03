@@ -1,0 +1,242 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Nodus - Autenticação</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#93000a",
+                    "outline-variant": "#464554",
+                    "on-tertiary": "#233144",
+                    "error": "#ffb4ab",
+                    "tertiary-container": "#8392a9",
+                    "on-tertiary-container": "#1c2a3d",
+                    "secondary": "#b8c4ff",
+                    "on-surface": "#dae2fd",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "secondary-fixed-dim": "#b8c4ff",
+                    "surface-dim": "#0b1326",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-high": "#222a3d",
+                    "on-primary": "#1000a9",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "background": "#0b1326",
+                    "on-error": "#690005",
+                    "inverse-surface": "#dae2fd",
+                    "surface-container-lowest": "#060e20",
+                    "secondary-fixed": "#dde1ff",
+                    "primary-fixed": "#e1e0ff",
+                    "on-secondary-container": "#a2b1f9",
+                    "on-secondary-fixed": "#001354",
+                    "inverse-primary": "#494bd6",
+                    "on-primary-container": "#0d0096",
+                    "outline": "#908fa0",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "primary": "#c0c1ff",
+                    "surface-container": "#171f33",
+                    "on-surface-variant": "#c7c4d7",
+                    "primary-container": "#8083ff",
+                    "surface-tint": "#c0c1ff",
+                    "surface-variant": "#2d3449",
+                    "on-secondary-fixed-variant": "#334282",
+                    "surface-container-low": "#131b2e",
+                    "inverse-on-surface": "#283044",
+                    "tertiary-fixed": "#d5e3fd",
+                    "on-error-container": "#ffdad6",
+                    "surface-bright": "#31394d",
+                    "secondary-container": "#334282",
+                    "surface-container-highest": "#2d3449",
+                    "on-background": "#dae2fd",
+                    "on-secondary": "#1a2b6a",
+                    "on-primary-fixed": "#07006c",
+                    "tertiary": "#b9c7e0",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "surface": "#0b1326"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "xxl": "48px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "container-margin": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["10px", {"lineHeight": "12px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        .glass-highlight {
+            box-shadow: inset 0 1px 0 0 rgba(71, 85, 105, 0.5);
+        }
+
+        .ambient-glow {
+            filter: blur(40px);
+            opacity: 0.15;
+            background-color: #6366F1;
+        }
+
+        input:focus {
+            box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+        }
+
+        body {
+            background-color: #0b1326;
+            color: #dae2fd;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* High-stakes precision visual treatment */
+        .crisp-edge {
+            border: 1px solid #334155;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center p-md">
+<!-- Atmospheric Background Elements -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden">
+<div class="ambient-glow absolute -top-24 -left-24 w-64 h-64 rounded-full"></div>
+<div class="ambient-glow absolute top-1/2 -right-32 w-96 h-96 rounded-full"></div>
+
+</div>
+<!-- Main Content Canvas -->
+<main class="w-full max-w-md z-10 flex flex-col items-center">
+<!-- Top Section: Brand Identity -->
+<header class="flex flex-col items-center mb-xl text-center">
+<!-- Stylized Hexagon Logo Container -->
+<div class="w-16 h-16 bg-surface-container rounded-xl flex items-center justify-center crisp-edge mb-lg relative group transition-transform duration-300 hover:scale-105">
+<div class="absolute inset-0 bg-primary/20 blur-lg rounded-full scale-75 group-hover:scale-110 transition-transform"></div>
+<span class="material-symbols-outlined text-primary text-headline-lg relative z-10" style="font-variation-settings: 'FILL' 1;">hexagon</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-xs tracking-tight">Nodus</h1>
+<p class="font-body-md text-on-surface-variant max-w-[280px]">Sua economia em um único centro</p>
+</header>
+<!-- Form Container: Bento-style Card -->
+<section class="w-full bg-surface-container rounded-[20px] p-lg crisp-edge glass-highlight shadow-2xl relative overflow-hidden">
+<div class="flex flex-col gap-lg">
+<!-- Email Field -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-md text-on-surface-variant ml-unit" for="email">E-mail</label>
+<div class="relative">
+<input class="w-full bg-surface-dim border border-outline-variant rounded-lg px-md py-3 text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-0 transition-all outline-none font-body-md" id="email" placeholder="Ex: seuemail@provedor.com" type="email">
+<span class="material-symbols-outlined absolute right-md top-1/2 -translate-y-1/2 text-outline-variant">alternate_email</span>
+</div>
+</div>
+<!-- Password Field -->
+<div class="flex flex-col gap-xs">
+<div class="flex justify-between items-center px-unit">
+<label class="font-label-md text-on-surface-variant" for="password">Senha</label>
+<a class="text-label-sm text-primary-container hover:text-primary transition-colors" href="#">Esqueceu?</a>
+</div>
+<div class="relative">
+<input class="w-full bg-surface-dim border border-outline-variant rounded-lg px-md py-3 text-on-surface placeholder:text-outline focus:border-primary-container focus:ring-0 transition-all outline-none font-body-md" id="password" placeholder="Mínimo 6 caracteres" type="password">
+<button class="absolute right-md top-1/2 -translate-y-1/2 text-outline-variant hover:text-on-surface transition-colors" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined" id="eye-icon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Action Button -->
+<button class="w-full bg-[#F1F5F9] hover:bg-white text-[#0F172A] font-bold py-4 rounded-lg transition-all active:scale-[0.98] shadow-lg shadow-black/20 mt-md font-body-lg">
+                    Entrar
+                </button>
+<!-- Biometric Alternative -->
+<div class="flex items-center gap-md py-xs">
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+<span class="font-label-sm text-outline-variant uppercase tracking-widest">Ou acesse com</span>
+<div class="h-[1px] flex-1 bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<button class="flex items-center justify-center gap-sm bg-surface-container-high py-3 rounded-lg crisp-edge hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface">fingerprint</span>
+<span class="font-label-md text-on-surface-variant group-hover:text-on-surface">Digital</span>
+</button>
+<button class="flex items-center justify-center gap-sm bg-surface-container-high py-3 rounded-lg crisp-edge hover:bg-surface-variant transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface">face</span>
+<span class="font-label-md text-on-surface-variant group-hover:text-on-surface">Face ID</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Footer Actions -->
+<footer class="mt-xl text-center">
+<a class="font-label-md text-[#6366F1] hover:text-indigo-400 transition-colors flex items-center gap-xs" href="#">
+                Não tem uma conta? <span class="font-bold">Cadastre-se</span>
+</a>
+</footer>
+</main>
+<!-- Visual Identity Decorator -->
+<div class="fixed bottom-0 left-0 w-full p-lg opacity-40 select-none">
+<div class="flex items-end justify-between">
+<div class="flex flex-col gap-unit">
+<div class="h-1 w-12 bg-primary rounded-full"></div>
+<div class="h-1 w-8 bg-primary/40 rounded-full"></div>
+</div>
+<span class="font-label-sm text-outline-variant tracking-tighter">EST. 2024 • NODUS INTEL</span>
+</div>
+</div>
+<script>
+        function togglePassword() {
+            const pwd = document.getElementById('password');
+            const eye = document.getElementById('eye-icon');
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                eye.innerText = 'visibility_off';
+            } else {
+                pwd.type = 'password';
+                eye.innerText = 'visibility';
+            }
+        }
+
+        // Subtle parallax mouse movement for depth effect
+        document.addEventListener('mousemove', (e) => {
+            const moveX = (e.clientX - window.innerWidth / 2) / 50;
+            const moveY = (e.clientY - window.innerHeight / 2) / 50;
+            document.querySelectorAll('.ambient-glow').forEach(glow => {
+                glow.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+        });
+    </script>
+</body></html>

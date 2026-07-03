@@ -1,0 +1,268 @@
+<!DOCTYPE html><html class="dark" lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#93000a",
+                    "outline-variant": "#464554",
+                    "on-tertiary": "#233144",
+                    "error": "#ffb4ab",
+                    "tertiary-container": "#8392a9",
+                    "on-tertiary-container": "#1c2a3d",
+                    "secondary": "#b8c4ff",
+                    "on-surface": "#dae2fd",
+                    "tertiary-fixed-dim": "#b9c7e0",
+                    "secondary-fixed-dim": "#b8c4ff",
+                    "surface-dim": "#0b1326",
+                    "on-primary-fixed-variant": "#2f2ebe",
+                    "surface-container-high": "#222a3d",
+                    "on-primary": "#1000a9",
+                    "on-tertiary-fixed-variant": "#3a485c",
+                    "background": "#0b1326",
+                    "on-error": "#690005",
+                    "inverse-surface": "#dae2fd",
+                    "surface-container-lowest": "#060e20",
+                    "secondary-fixed": "#dde1ff",
+                    "primary-fixed": "#e1e0ff",
+                    "on-secondary-container": "#a2b1f9",
+                    "on-secondary-fixed": "#001354",
+                    "inverse-primary": "#494bd6",
+                    "on-primary-container": "#0d0096",
+                    "outline": "#908fa0",
+                    "primary-fixed-dim": "#c0c1ff",
+                    "primary": "#c0c1ff",
+                    "surface-container": "#171f33",
+                    "on-surface-variant": "#c7c4d7",
+                    "primary-container": "#8083ff",
+                    "surface-tint": "#c0c1ff",
+                    "surface-variant": "#2d3449",
+                    "on-secondary-fixed-variant": "#334282",
+                    "surface-container-low": "#131b2e",
+                    "inverse-on-surface": "#283044",
+                    "tertiary-fixed": "#d5e3fd",
+                    "on-error-container": "#ffdad6",
+                    "surface-bright": "#31394d",
+                    "secondary-container": "#334282",
+                    "surface-container-highest": "#2d3449",
+                    "on-background": "#dae2fd",
+                    "on-secondary": "#1a2b6a",
+                    "on-primary-fixed": "#07006c",
+                    "tertiary": "#b9c7e0",
+                    "on-tertiary-fixed": "#0d1c2f",
+                    "surface": "#0b1326"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "unit": "4px",
+                    "gutter": "16px",
+                    "xxl": "48px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xs": "4px",
+                    "xl": "32px",
+                    "container-margin": "24px"
+            },
+            "fontFamily": {
+                    "label-md": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-md": ["Inter"],
+                    "title-lg": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-sm": ["10px", {"lineHeight": "12px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0b1326;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .settings-row {
+            border-bottom: 1px solid #334155;
+            transition: background-color 0.2s ease;
+        }
+        .settings-row:active {
+            background-color: rgba(51, 65, 85, 0.4);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #334155;
+            box-shadow: inset 0 1px 0 0 rgba(71, 85, 105, 0.3);
+        }
+        .indigo-glow {
+            box-shadow: 0 0 20px 0 rgba(73, 75, 214, 0.15);
+        }
+    </style>
+</head>
+<body class="text-on-surface antialiased overflow-x-hidden pb-24">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 bg-background/80 backdrop-blur-md w-full border-b border-outline-variant dark:border-outline-variant flex justify-between items-center w-full px-container-margin h-16">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-primary hover:bg-surface-variant/20 transition-colors p-2 rounded-full active:scale-95 transition-transform">
+                menu
+            </button>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold tracking-tight text-primary">Nodus</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center overflow-hidden border border-primary/20">
+<img class="w-full h-full object-cover" data-alt="A professional studio portrait of a tech professional in a modern office setting. The lighting is moody and dramatic with deep blue and indigo highlights that align with a premium finance app aesthetic. High contrast, sharp focus, sophisticated atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGcyh7Sv8qP7CwTN7y3SIhVFikgvp7nl7syUQ652fE1quZObPlLCUetvK40W_0lVkyDpTRycAJKfMxwU3_sbZWSdBItU-X0rqm4bDi-pW-KRrdXSEWOp94DIawyT7SFXnxyWip3HbQxO7kacqjoodP-3wygUascgpMLXA2aysp-U7xz7MS6Ja-jxVeO3ceCXjYTzo_6pk1kiL3QDC1WzyBJWdq0CX8RuTijGdNYsYKQs5bplkMz8xgQuvdNJgtHsMOEAB06qcge4E">
+</div>
+</header>
+<main class="px-container-margin pt-lg">
+<div class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-xs">Configurações</h2>
+<p class="font-body-md text-on-surface-variant">Gerencie suas preferências e conta</p>
+</div>
+<!-- Settings List -->
+<div class="glass-card rounded-xl overflow-hidden mb-xl">
+<!-- Item 1: Categorias -->
+<button class="settings-row w-full flex items-center justify-between p-md text-left">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<div>
+<p class="font-body-lg font-medium text-on-surface">Categorias</p>
+<p class="font-label-md text-on-surface-variant">Gerenciar categorias personalizadas</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<!-- Item 2: Regras -->
+<button class="settings-row w-full flex items-center justify-between p-md text-left">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-surface-variant flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">sell</span>
+</div>
+<div>
+<p class="font-body-lg font-medium text-on-surface">Regras de Classificação</p>
+<p class="font-label-md text-on-surface-variant">Visualizar regras aprendidas</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">chevron_right</span>
+</button>
+<!-- Item 3: Minha Conta (Header) -->
+<div class="w-full flex items-center justify-between p-md text-left border-b border-outline-variant">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</div>
+<div>
+<p class="font-body-lg font-medium text-on-surface">Minha Conta</p>
+<p class="font-label-md text-on-surface-variant">Detalhes e Sincronização</p>
+</div>
+</div>
+</div>
+<!-- Sub-view: Minha Conta Details -->
+<div class="p-md space-y-lg bg-surface-container-low/30">
+<div class="flex flex-col gap-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-outline uppercase tracking-wider">Nome de Exibição</span>
+<span class="font-body-lg text-on-surface">Carlos Eduardo</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-outline uppercase tracking-wider">E-mail</span>
+<span class="font-body-lg text-on-surface">carlos.eduardo@nodus.finance</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-outline uppercase tracking-wider">Status de Sincronização</span>
+<div class="flex items-center gap-xs">
+<div class="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></div>
+<span class="font-body-md text-emerald-400">Atualizado há 5 min</span>
+</div>
+</div>
+</div>
+<button class="w-full py-3 px-6 rounded-lg border border-primary text-primary font-title-lg text-center hover:bg-primary/10 active:scale-95 transition-all duration-200 indigo-glow">
+                    Sincronizar Agora
+                </button>
+</div>
+</div>
+<!-- Danger Zone -->
+<div class="mb-xxl">
+<button class="w-full py-4 px-6 rounded-lg bg-error-container/20 border border-error-container text-error font-title-lg text-center hover:bg-error-container/30 active:scale-95 transition-all duration-200">
+                Sair da Conta
+            </button>
+<p class="text-center font-label-sm text-outline-variant mt-md">Versão 2.4.1-stable • Nodus Intelligence</p>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-2 pb-6 bg-surface-container dark:bg-surface-container border-t border-outline-variant shadow-lg rounded-t-xl">
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-sm text-label-sm">Dashboard</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-label-sm text-label-sm">Transações</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-sm text-label-sm">Alertas</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant p-2 hover:text-primary transition-colors active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined">cloud_upload</span>
+<span class="font-label-sm text-label-sm">Importar</span>
+</button>
+<!-- Active Tab: Config -->
+<button class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-sm text-label-sm">Config</span>
+</button>
+</nav>
+<script>
+        // Micro-interactions
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('touchstart', () => {
+                button.classList.add('opacity-80');
+            });
+            button.addEventListener('touchend', () => {
+                button.classList.remove('opacity-80');
+            });
+        });
+
+        // Sync Animation Simulation
+        const syncBtn = document.querySelector('button:contains("Sincronizar Agora")');
+        if(syncBtn) {
+            syncBtn.addEventListener('click', function() {
+                const originalText = this.innerText;
+                this.innerHTML = '<span class="material-symbols-outlined animate-spin text-lg">sync</span>';
+                this.disabled = true;
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.disabled = false;
+                }, 2000);
+            });
+        }
+    </script>
+</body></html>

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "268403545358",
+    "project_id": "nodus-app-3102f",
+    "storage_bucket": "nodus-app-3102f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:268403545358:android:c25465afe8f4ef7c0cb35f",
+        "android_client_info": {
+          "package_name": "com.giova.nodus"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "268403545358-hv2fjqqcbmeq01m7smvmah79vlnfjts7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBLPehEFEOKyL4bMKNyciN80kIhJLr5O5M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "268403545358-hv2fjqqcbmeq01m7smvmah79vlnfjts7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
