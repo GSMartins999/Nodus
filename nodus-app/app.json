@@ -1,0 +1,43 @@
+{
+  "expo": {
+    "name": "Nodus",
+    "slug": "nodus",
+    "version": "1.0.0",
+    "scheme": "nodus",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.giova.nodus"
+    },
+    "android": {
+      "package": "com.giova.nodus",
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#0b1326"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-sharing",
+      "expo-secure-store",
+      [
+        "expo-document-picker",
+        {
+          "iCloudContainerEnvironment": "Production"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "8d0e282d-15ff-4f5a-a33e-667d49f5843e"
+      }
+    },
+    "owner": "gsmartins999"
+  }
+}
